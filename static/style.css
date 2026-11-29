@@ -1,0 +1,122 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    /* Фон: темно-синий градиент, как в хакерских фильмах */
+    background: linear-gradient(135deg, #0a0e1a 0%, #1a233a 100%);
+    color: #e0e6f0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container { 
+    text-align: center; 
+    padding: 40px; 
+    background: rgba(0, 0, 0, 0.6); /* Полупрозрачная подложка */
+    border-radius: 15px;
+    border: 1px solid #2a3a5a;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    max-width: 800px;
+    width: 90%;
+}
+
+h1 { 
+    color: #4ade80; 
+    margin-bottom: 20px; 
+    font-size: 3rem; /* Большой заголовок */
+    text-shadow: 0 0 10px rgba(74, 222, 128, 0.5); /* Легкое свечение */
+}
+
+/* Делаем игровое поле (счет и HP) большим */
+.hud { 
+    font-size: 1.5rem; 
+    margin-bottom: 20px; 
+    display: flex;
+    justify-content: space-around;
+    background: #111;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+/* Текст самого задания (письма от хакера) */
+.event { 
+    font-size: 1.8rem; 
+    margin: 30px 0;
+    line-height: 1.4;
+    min-height: 100px; /* Чтобы блок не прыгал, когда текст меняется */
+    color: #fbbf24; /* Желтоватый цвет для привлечения внимания */
+}
+
+/* Кнопки */
+.btn, .actions button {
+    display: inline-block;
+    margin: 10px;
+    padding: 15px 30px;
+    background: #4ade80;
+    color: #0a0e1a;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 1.2rem;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn:hover, .actions button:hover { 
+    background: #22c55e; 
+    transform: scale(1.05); /* Кнопка чуть увеличивается при наведении */
+}
+
+#message {
+    font-size: 1.5rem;
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+/* =========================================
+   АНИМАЦИИ
+   ========================================= */
+
+/* 1. Плавное появление текста (выезжает снизу) */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Применяем анимацию к блоку с текстом вопроса */
+.event {
+    animation: slideUp 0.5s ease-out forwards;
+}
+
+/* 2. Эффект нажатия на кнопки */
+.btn, .actions button {
+    transition: all 0.1s ease; /* Быстрая реакция */
+}
+
+.btn:active, .actions button:active {
+    transform: scale(0.95); /* Кнопка визуально "вдавливается" */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.5); /* Тень становится меньше */
+}
+
+/* 3. Плавное исчезновение и появление экранов */
+#game-screen, #game-over-screen {
+    transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+}
+
+.fade-out {
+    opacity: 0;
+    transform: scale(0.9); /* Чуть уменьшается при исчезновении */
+}
+
+.fade-in {
+    animation: slideUp 0.6s ease-out forwards;
+}

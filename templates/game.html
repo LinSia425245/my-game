@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Игра</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Один общий контейнер для всего -->
+    <div class="container">
+        
+        <!-- БЛОК 1: Экран самой игры (изначально виден) -->
+        <div id="game-screen">
+            <div class="hud">
+                <span>HP: <b id="hp">100</b></span>
+                <span>Счёт: <b id="score">0</b></span>
+            </div>
+            
+            <div class="event" id="event-box">
+                <p id="event-text">...</p>
+            </div>
+
+            <p id="timer" style="font-size: 1.2rem; color: #ff7b72; margin-bottom: 10px;">⏳ Осталось: 5 сек.</p>
+            
+            <div class="actions">
+                <button class="btn-danger" onclick="sendChoice(true)">🚨 ОПАСНО</button>
+                <button class="btn-success" onclick="sendChoice(false)">✅ БЕЗОПАСНО</button>
+            </div>
+            
+            <p id="message"></p>
+        </div>
+
+        <!-- БЛОК 2: Экран итогов (изначально СКРЫТ через display: none;) -->
+        <div id="game-over-screen" style="display: none;">
+            <h1 id="result-title">Игра окончена!</h1>
+            <p id="result-text" style="font-size: 1.5rem; margin: 20px 0;"></p>
+            <div style="font-size: 2rem; margin: 20px 0; color: #4ade80;">
+                <span id="final-score">0</span> очков
+            </div>
+            <button class="btn" onclick="location.reload()">Играть снова</button>
+        </div>
+
+    </div>
+
+    <!-- Подключаем библиотеки и скрипты -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="{{ url_for('static', filename='game.js') }}"></script>
+</body>
+</html>
